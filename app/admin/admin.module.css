@@ -1,0 +1,168 @@
+/* ================= CONTAINER ================= */
+.container {
+  min-height: 100vh;
+  width: 100%;
+  padding: 40px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+
+  background: 
+    linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.9)),
+    url("https://images.unsplash.com/photo-1585238342028-4d3a0b1c9c58?q=80&w=1600");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* ================= HEADER ================= */
+.header {
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.headerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #dc2626;
+}
+
+.header p {
+  margin-top: 8px;
+  color: #374151;
+  font-size: 15px;
+}
+
+/* ================= GRID ================= */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 30px;
+  width: 100%;
+}
+
+/* ================= CARD ================= */
+.card {
+  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.7);
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  border: 1px solid rgba(255,255,255,0.5);
+}
+
+/* ================= HEADINGS ================= */
+.heading {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+/* ================= INPUTS ================= */
+.input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+/* ================= BUTTON ================= */
+.button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+/* ================= LIST ================= */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ================= ITEM ================= */
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* important for mobile */
+  gap: 10px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f9fafb;
+  transition: 0.2s;
+}
+
+.item:hover {
+  background: #f3f4f6;
+}
+
+/* ================= BADGE ================= */
+.badge {
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ================= LOGOUT ================= */
+.logout {
+  background: none;
+  border: none;
+  color: #dc2626;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.logout:hover {
+  text-decoration: underline;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+  .container {
+    padding: 20px;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr; /* stack layout */
+    gap: 20px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .input {
+    padding: 12px;
+    font-size: 13px;
+  }
+
+  .button {
+    padding: 12px;
+  }
+}
