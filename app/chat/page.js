@@ -2,16 +2,26 @@
 import { useState, useRef, useEffect } from "react";
 import styles from "./chat.module.css";
 import Link from "next/link";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+import { head } from "framer-motion/client";
 
 export default function ChatPage() {
   const [chat, setChat] = useState([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const chatEndRef = useRef(null);
+  const messagesRef = useRef(null);
 
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (messagesRef.current) {
+      messagesRef.current.scrollTop =
+        messagesRef.current.scrollHeight;
+    }
   }, [chat]);
+  // useEffect(() => {
+  //   chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  // }, [chat]);
 
   const sendMessage = async () => {
     if (!input.trim()) return;
@@ -48,116 +58,66 @@ export default function ChatPage() {
     setLoading(false);
   };
 
-  // return (
-  //   <div className={styles.container}>
-  //     {/* Sidebar */}
-  //     <div className={styles.sidebar}>
-  //       <h2>Amul AI</h2>
-  //       <button
-  //         className={styles.newChat}
-  //         onClick={() => setChat([])}
-  //       >
-  //         + New Chat
-  //       </button>
-  //     </div>
-
-  //     {/* Chat Area */}
-  //     <div className={styles.chatArea}>
-  //       <div className={styles.messages}>
-  //         {chat.map((msg, i) => (
-  //           <div
-  //             key={i}
-  //             className={`${styles.message} ${
-  //               msg.role === "user"
-  //                 ? styles.user
-  //                 : styles.bot
-  //             }`}
-  //           >
-  //             {msg.text}
-  //           </div>
-  //         ))}
-
-  //         {loading && (
-  //           <div className={`${styles.message} ${styles.bot}`}>
-  //             Thinking...
-  //           </div>
-  //         )}
-
-  //         <div ref={chatEndRef}></div>
-  //       </div>
-
-  //       <div className={styles.inputBox}>
-  //         <input
-  //           value={input}
-  //           onChange={(e) => setInput(e.target.value)}
-  //           placeholder="Ask about Amul products..."
-  //           onKeyDown={(e) =>
-  //             e.key === "Enter" && sendMessage()
-  //           }
-  //         />
-  //         <button onClick={sendMessage} disabled={loading}>
-  //           Send
-  //         </button>
-  //       </div>
-  //     </div>
-  //   </div>
-  // );
-
   return (
-  <div className={styles.container}>
+  <div className={styles.page}>
+    <Header />
+      <main className={styles.main}>
+        <div className={styles.container}>
+            {/* 🔙 Back to Home (TOP LEFT - separate) */}
+             <div className={styles.topBar}>
+                <Link href="/" className={styles.backBtn}>
+                  ← Home
+                </Link>
 
-      {/* 🔙 Back to Home (TOP LEFT - separate) */}
-    <Link href="/" className={styles.backHome}>
-      ← Back to Home
-    </Link>
+                <button
+                  className={styles.newChatBtn}
+                  onClick={() => setChat([])}
+                >
+                  + New Chat
+                </button>
+             </div>
 
-    {/* 🔥 Floating New Chat */}
-    <button
-      className={styles.newChatFloating}
-      onClick={() => setChat([])}
-    >
-      + New Chat
-    </button>
+           {/* Chat Card */}
+            <div className={styles.chatCard}>            
+              <div className={styles.header}>
+                Amul AI Assistant
+              </div>
+              <div className={styles.messages}>
+                {chat.map((msg, i) => (
+                  <div
+                    key={i}
+                    className={`${styles.message} ${
+                      msg.role === "user" ? styles.user : styles.bot
+                    }`}
+                    style={{ whiteSpace: "pre-line" }}
+                  >
+                    {msg.text}
+                  </div>
+                ))}
 
-    {/* Chat Card */}
-    <div className={styles.chatCard}>
-      
-      <div className={styles.header}>
-        Amul AI Assistant
-      </div>
+                {loading && (
+                  <div className={`${styles.message} ${styles.bot}`}>
+                    Thinking...
+                  </div>
+                )}
 
-      <div className={styles.messages}>
-        {chat.map((msg, i) => (
-          <div
-            key={i}
-            className={`${styles.message} ${
-              msg.role === "user" ? styles.user : styles.bot
-            }`}
-            style={{ whiteSpace: "pre-line" }}
-          >
-            {msg.text}
-          </div>
-        ))}
+                <div className={styles.messages} ref={messagesRef}></div>
+              </div>
 
-        {loading && (
-          <div className={`${styles.message} ${styles.bot}`}>
-            Thinking...
-          </div>
-        )}
+              <div className={styles.inputBox}>
+                <input
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder="Ask about Amul products..."
+                  onKeyDown={(e) => e.key === "Enter" && sendMessage()}
+                />
+                <button onClick={sendMessage}>Send</button>
+              </div>
+            </div>
 
-        <div ref={chatEndRef}></div>
-      </div>
-
-      <div className={styles.inputBox}>
-        <input
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask about Amul products..."
-          onKeyDown={(e) => e.key === "Enter" && sendMessage()}
-        />
-        <button onClick={sendMessage}>Send</button>
-      </div>
-    </div>
-  </div>
+        </div>
+      </main>
+    <Footer />
+ </div>
 );
 }

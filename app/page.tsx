@@ -2,10 +2,15 @@
 import styles from "./home.module.css";
 import Link from "next/link";
 import Image from "next/image";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import HowItWorks from "./components/HowItWorks";
+import Products from "./components/Products";
 
 export default function Home() {
   return (
     <main className={styles.container}>
+         <Header />
       <div className={styles.wrapper}>
 
         {/* HERO */}
@@ -48,7 +53,7 @@ export default function Home() {
         </section>
 
         {/* FEATURES */}
-        <section className={styles.features}>
+        {/* <section className={styles.features}>
           <h2>Why use this?</h2>
 
           <div className={styles.grid}>
@@ -72,9 +77,17 @@ export default function Home() {
             </div>
 
           </div>
+        </section> */}
+        <section id="products">
+            <Products />
+        </section>
+
+        <section id="how">
+          <HowItWorks />
         </section>
 
       </div>
+      <Footer />
     </main>
   );
 }

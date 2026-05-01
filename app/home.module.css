@@ -160,6 +160,9 @@
   line-height: 1.5;
 }
 
+html {
+  scroll-behavior: smooth;
+}
 
 /* MOBILE */
 @media (max-width: 768px) {
